@@ -9,7 +9,7 @@ export function ProjectCard({ project, headingLevel: Heading = "h3" }: { project
       className="group relative flex flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-[0_8px_40px_-12px_var(--ring)]"
     >
       <p className="font-mono text-xs text-muted">{project.year}</p>
-      <Heading className="mt-4 text-lg font-semibold tracking-tight">{project.title}</Heading>
+      <Heading className="mt-4 text-base font-semibold tracking-tight">{project.title}</Heading>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{project.summary}</p>
       <ul className="mt-5 flex flex-wrap gap-1.5">
         {project.tags.map((tag) => (

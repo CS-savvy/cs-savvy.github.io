@@ -5,7 +5,7 @@ export function ServiceCard({ service, href }: { service: Service; href: string 
   const external = href.startsWith("http");
   return (
     <article className="reveal flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-8">
-      <h3 className="text-xl font-semibold tracking-tight">{service.title}</h3>
+      <h3 className="text-lg font-semibold tracking-tight">{service.title}</h3>
       {service.audience && (
         <>
           <p className="mt-5 font-mono text-xs tracking-wider text-muted uppercase">Who it&apos;s for</p>

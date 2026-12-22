@@ -58,8 +58,8 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
       <div className="mt-10">
         <PostMeta post={post} />
       </div>
-      <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{post.title}</h1>
-      {post.excerpt && <p className="mt-4 text-lg text-muted">{post.excerpt}</p>}
+      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{post.title}</h1>
+      {post.excerpt && <p className="mt-4 text-base text-muted">{post.excerpt}</p>}
 
       {post.categories.length > 0 && (
         <ul className="mt-6 flex flex-wrap gap-1.5">
@@ -84,7 +84,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         />
       )}
 
-      <RichText value={post.body} className="mt-12 space-y-5 text-lg leading-relaxed" />
+      <RichText value={post.body} className="mt-12 space-y-5 text-base leading-relaxed" />
     </article>
   );
 }

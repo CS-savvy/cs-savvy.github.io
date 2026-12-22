@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { sendContact, type ContactState } from "@/app/actions";
-import { BUDGET_OPTIONS, OTHER_PROJECT_TYPE, TIMELINE_OPTIONS } from "@/lib/contact-options";
+import { OTHER_PROJECT_TYPE } from "@/lib/contact-options";
 
 const initialState: ContactState = { status: "idle" };
 
@@ -62,21 +62,13 @@ export function ContactForm({ projectTypes }: { projectTypes: string[] }) {
           value={fields.projectType}
         />
       </Field>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Budget (optional)" name="budget" error={state.errors?.budget?.[0]}>
-          <Select name="budget" options={BUDGET_OPTIONS} placeholder="Select a range…" value={fields.budget} />
-        </Field>
-        <Field label="Timeline (optional)" name="timeline" error={state.errors?.timeline?.[0]}>
-          <Select name="timeline" options={TIMELINE_OPTIONS} placeholder="When do you want to start?" value={fields.timeline} />
-        </Field>
-      </div>
       <Field label="About the project" name="message" error={state.errors?.message?.[0]}>
         <textarea
           id="message"
           name="message"
           rows={5}
           defaultValue={fields.message}
-          placeholder="What are you building, what's in the way, and what does success look like?"
+          placeholder="What are you building, what's in the way, and what does success look like? Include your budget and preferred timeline."
           className={`${inputClass} resize-y`}
         />
       </Field>

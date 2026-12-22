@@ -56,7 +56,7 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
     <figure className="reveal flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-8">
       <QuoteMark />
-      <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-pretty">
+      <blockquote className="mt-4 flex-1 text-base leading-relaxed text-pretty">
         <p>{expandable ? shortQuote : quote}</p>
       </blockquote>
       {expandable && (
@@ -88,7 +88,7 @@ export function CompactTestimonial({ testimonial }: { testimonial: Testimonial |
   return (
     <section aria-label="Testimonial" className="mt-12">
       <figure className="rounded-2xl border border-border border-l-2 border-l-accent bg-card p-6">
-        <blockquote className="text-lg leading-relaxed text-pretty">
+        <blockquote className="text-base leading-relaxed text-pretty">
           <p>{testimonial.shortQuote ?? testimonial.quote}</p>
         </blockquote>
         <figcaption className="mt-5 flex items-center gap-3">

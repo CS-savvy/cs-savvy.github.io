@@ -11,7 +11,8 @@ import { RichText } from "@/components/rich-text";
 import { ServiceCard } from "@/components/service-card";
 import { SideProjectCard } from "@/components/side-project-card";
 import { SocialLinks } from "@/components/social-links";
-import { LINKEDIN_RECOMMENDATIONS_URL, TestimonialCard } from "@/components/testimonial";
+import { LINKEDIN_RECOMMENDATIONS_URL } from "@/components/testimonial";
+import { TestimonialCarousel } from "@/components/testimonial-carousel";
 import {
   bookingHref,
   getPosts,
@@ -62,7 +63,7 @@ export default async function Home() {
 
       <Section id="about" eyebrow="About" title={site.aboutTitle || `Hi, I'm ${site.name.split(" ")[0]}.`}>
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
-          <RichText value={site.about} className="space-y-4 text-lg leading-relaxed text-muted" />
+          <RichText value={site.about} className="space-y-4 text-base leading-relaxed text-muted" />
           <dl className="grid h-fit gap-px overflow-hidden rounded-2xl border border-border bg-border">
             {[
               ["Focus", site.focus],
@@ -82,7 +83,7 @@ export default async function Home() {
           <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-4">
             {site.stats.map(({ value, label }) => (
               <li key={label} className="bg-card px-5 py-6">
-                <p className="text-gradient text-3xl font-semibold tracking-tight sm:text-4xl">{value}</p>
+                <p className="text-gradient text-2xl font-semibold tracking-tight sm:text-3xl">{value}</p>
                 <p className="mt-1 text-sm text-muted">{label}</p>
               </li>
             ))}
@@ -111,16 +112,8 @@ export default async function Home() {
       )}
 
       {featuredTestimonials.length > 0 && (
-        <Section id="testimonials" {...heading(site, "testimonials")}>
-          <div
-            className={
-              featuredTestimonials.length === 1 ? "max-w-3xl" : "grid gap-5 md:grid-cols-2 lg:grid-cols-3"
-            }
-          >
-            {featuredTestimonials.map((t) => (
-              <TestimonialCard key={t.id} testimonial={t} />
-            ))}
-          </div>
+        <Section id="testimonials" {...heading(site, "testimonials")} fitViewport>
+          <TestimonialCarousel testimonials={featuredTestimonials} />
           <a
             href={LINKEDIN_RECOMMENDATIONS_URL}
             target="_blank"
@@ -150,7 +143,7 @@ export default async function Home() {
         {skills.length > 0 && (
           <div className="mt-16">
             <p className="font-mono text-xs tracking-widest text-accent uppercase">{toolkit.eyebrow}</p>
-            <h3 className="mt-3 text-2xl font-semibold tracking-tight">{toolkit.title}</h3>
+            <h3 className="mt-3 text-xl font-semibold tracking-tight">{toolkit.title}</h3>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {skills.map(({ group, items }) => (
                 <div key={group} className="rounded-2xl border border-border bg-card p-6">
@@ -269,7 +262,7 @@ export default async function Home() {
       <Section id="contact" {...heading(site, "contact")}>
         <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
           <div className="space-y-6 text-muted">
-            {site.contactBlurb && <p className="text-lg leading-relaxed">{site.contactBlurb}</p>}
+            {site.contactBlurb && <p className="text-base leading-relaxed">{site.contactBlurb}</p>}
             {site.bookingUrl && (
               <div className="rounded-2xl border border-border bg-card p-6">
                 <p className="font-medium text-foreground">Prefer to talk?</p>
@@ -315,10 +308,10 @@ function Hero({ site, booking }: { site: SiteSettings; booking: string }) {
         className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[480px] w-[720px] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"
         aria-hidden
       />
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-16 pb-20 sm:px-6 sm:pt-24 md:grid-cols-[1.3fr_1fr] md:pb-28">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-20 md:grid-cols-[1.3fr_1fr]">
         <div>
           {site.availability && (
-            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs text-muted backdrop-blur">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs text-muted backdrop-blur">
               <span className="size-2 rounded-full bg-emerald-500" aria-hidden />
               {site.availability}
             </p>
@@ -326,7 +319,7 @@ function Hero({ site, booking }: { site: SiteSettings; booking: string }) {
           <p className="font-mono text-xs tracking-widest text-accent uppercase">
             {site.name} · {site.role}
           </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl">
             {site.heroTitle ? (
               <HeroTitle title={site.heroTitle} />
             ) : (
@@ -336,9 +329,9 @@ function Hero({ site, booking }: { site: SiteSettings; booking: string }) {
             )}
           </h1>
           {site.headline && (
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted">{site.headline}</p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-pretty text-muted">{site.headline}</p>
           )}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href={booking}
               {...externalProps(booking)}

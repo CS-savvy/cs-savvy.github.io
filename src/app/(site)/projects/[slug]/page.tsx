@@ -41,7 +41,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   if (!project) notFound();
 
   const research = project.kind === "research";
-  const body = "space-y-5 text-lg leading-relaxed";
+  const body = "space-y-5 text-base leading-relaxed";
   const booking = bookingHref(site);
 
   return (
@@ -56,8 +56,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <p className="mt-10 font-mono text-xs text-muted">
         {[research ? "Research" : "Case study", project.year].filter(Boolean).join(" · ")}
       </p>
-      <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{project.title}</h1>
-      <p className="mt-4 text-lg text-muted">{project.summary}</p>
+      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{project.title}</h1>
+      <p className="mt-4 text-base text-muted">{project.summary}</p>
 
       {project.results.length > 0 && (
         <ul
@@ -68,7 +68,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         >
           {project.results.map(({ value, label }) => (
             <li key={label} className="bg-card px-5 py-6">
-              <p className="text-gradient text-3xl font-semibold tracking-tight sm:text-4xl">{value}</p>
+              <p className="text-gradient text-2xl font-semibold tracking-tight sm:text-3xl">{value}</p>
               <p className="mt-1 text-sm text-muted">{label}</p>
             </li>
           ))}
@@ -77,7 +77,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       {project.context && (
         <Block title="Context">
-          <p className="text-lg leading-relaxed text-muted">{project.context}</p>
+          <p className="text-base leading-relaxed text-muted">{project.context}</p>
         </Block>
       )}
 
@@ -157,7 +157,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         className="mt-16 rounded-2xl border border-border bg-card p-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8"
       >
         <div>
-          <h2 id="cta-title" className="text-xl font-semibold tracking-tight">
+          <h2 id="cta-title" className="text-lg font-semibold tracking-tight">
             Have a similar problem?
           </h2>
           <p className="mt-1 text-muted">Tell me what you&apos;re working on and I&apos;ll tell you honestly whether I can help.</p>

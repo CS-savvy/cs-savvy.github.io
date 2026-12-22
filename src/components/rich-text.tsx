@@ -4,8 +4,8 @@ import { SanityImage } from "./sanity-image";
 
 const components: PortableTextComponents = {
   block: {
-    h2: ({ children }) => <h2 className="mt-12 text-2xl font-semibold tracking-tight text-foreground">{children}</h2>,
-    h3: ({ children }) => <h3 className="mt-8 text-xl font-semibold tracking-tight text-foreground">{children}</h3>,
+    h2: ({ children }) => <h2 className="mt-12 text-xl font-semibold tracking-tight text-foreground">{children}</h2>,
+    h3: ({ children }) => <h3 className="mt-8 text-lg font-semibold tracking-tight text-foreground">{children}</h3>,
     blockquote: ({ children }) => (
       <blockquote className="border-l-2 border-accent pl-5 text-muted italic">{children}</blockquote>
     ),
