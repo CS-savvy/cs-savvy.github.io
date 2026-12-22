@@ -29,7 +29,7 @@ export function PostCard({ post }: { post: PostSummary }) {
       )}
       <div className="flex flex-1 flex-col p-6">
         <PostMeta post={post} />
-        <h3 className="mt-3 text-lg font-semibold tracking-tight group-hover:text-accent">{post.title}</h3>
+        <h3 className="mt-3 text-base font-semibold tracking-tight group-hover:text-accent">{post.title}</h3>
         {post.excerpt && <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{post.excerpt}</p>}
         {post.categories.length > 0 && (
           <ul className="mt-5 flex flex-wrap gap-1.5">

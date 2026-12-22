@@ -25,8 +25,8 @@ export async function BlogIndex({ category }: { category?: string }) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
       <p className="font-mono text-xs tracking-widest text-accent uppercase">{eyebrow}</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{active?.title ?? title}</h1>
-      {active?.description && <p className="mt-4 max-w-2xl text-lg text-muted">{active.description}</p>}
+      <h1 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{active?.title ?? title}</h1>
+      {active?.description && <p className="mt-4 max-w-2xl text-base text-muted">{active.description}</p>}
 
       {categories.length > 0 && (
         <ul className="mt-8 flex flex-wrap gap-2">
@@ -35,6 +35,7 @@ export async function BlogIndex({ category }: { category?: string }) {
         </ul>
       )}
 
+      <h2 className="sr-only">Posts</h2>
       {posts.length > 0 ? (
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
